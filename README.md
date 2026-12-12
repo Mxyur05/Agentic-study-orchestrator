@@ -8,9 +8,9 @@
 
 ```mermaid
 flowchart TD
-    UI["Student Workspace UI (Chat + Snapshot + My Plan)"] -->|POST /api/bhai (NDJSON Stream)| ORCH["Bhai Orchestrator (lib/agent/orchestrator.ts)"]
-    ORCH --> CACHE{"Short-TTL Cache Hit?\n(lib/agent/cache.ts)"}
-    CACHE -->|Yes: cacheHit = true| STREAM["Streamed Answer + Action Cards + Per-Turn Trace"]
+    UI["Student Workspace UI (Chat + Snapshot + My Plan)"] -->|"POST /api/bhai (NDJSON Stream)"| ORCH["Bhai Orchestrator (lib/agent/orchestrator.ts)"]
+    ORCH --> CACHE{"Short-TTL Cache Hit?<br/>(lib/agent/cache.ts)"}
+    CACHE -->|"Yes: cacheHit = true"| STREAM["Streamed Answer + Action Cards + Per-Turn Trace"]
     CACHE -->|No| INTENT["Intent Classification & Subject Detection"]
     INTENT --> PLAN["Dynamic Tool Execution Plan"]
     PLAN --> TOOLS["Zod Input/Output Validated Tools (lib/agent/tools.ts)"]
@@ -19,10 +19,10 @@ flowchart TD
     TOOLS --> T3["get_study_plan & mutate_study_plan"]
     TOOLS --> UZI["delegate_to_specialist -> Uzi (MU/GTU ATKT Rules)"]
     T1 & T2 & T3 --> STORE[("Persisted Student Store (lib/store.ts)")]
-    STORE & UZI --> LLM["LLM Router with Timeout + Auto-Fallback\n(Groq Primary -> Backup / Grounded Synthesizer)"]
+    STORE & UZI --> LLM["LLM Router with Timeout + Auto-Fallback<br/>(Groq Primary -> Backup / Grounded Synthesizer)"]
     LLM --> STREAM
     STREAM --> UI
-    UI -->|Click Action Card / Quiz| STATE["POST /api/state"]
+    UI -->|"Click Action Card / Quiz"| STATE["POST /api/state"]
     STATE --> STORE
 ```
 
