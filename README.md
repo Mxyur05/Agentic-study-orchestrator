@@ -40,7 +40,7 @@ flowchart TD
 ## Quick Start (< 3 Minutes)
 
 ```bash
-git clone [https://github.com/Mxyur05/BHAI-Study-Orchestrator.git](https://github.com/Mxyur05/BHAI-Study-Orchestrator.git)
+git clone https://github.com/Mxyur05/BHAI-Study-Orchestrator.git
 cd BHAI-Study-Orchestrator
 npm install
 cp .env.example .env.local
