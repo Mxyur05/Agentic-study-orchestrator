@@ -1,14 +1,26 @@
 # Bhai — The Agentic Study Orchestrator (BrainHeaters)
 
-**Bhai** is an agentic academic orchestrator built with **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS**, and **Zod**. It unifies student syllabus telemetry, weak quiz/lab diagnostics, saved multi-agent artifacts (**Pluto** notes, **Kabir** QBanks/PYQs, **Lilic** doubts), and **Uzi** university ATKT ordinances into an actionable study workspace.
+**Bhai** is an agentic academic orchestrator built with **Next.js 15 (App Router)**, **TypeScript (`strict: true`)**, **Tailwind CSS**, and **Zod**. It unifies student syllabus telemetry, weak quiz/lab diagnostics, saved multi-agent artifacts (**Pluto** notes, **Kabir** QBanks/PYQs, **Lilic** doubts), and **Uzi** university ATKT ordinances into an actionable study workspace.
 
-## Architecture & Highlights
-- **5 Zod-Validated Tools (`lib/agent/tools.ts`, `lib/agent/schemas.ts`)**: `get_student_progress`, `get_weak_topics`, `get_agent_artifacts`, `get_study_plan`, `mutate_study_plan_or_recommend_action`, and `delegate_to_specialist` (Uzi).
-- **Multi-Provider Routing, Failover & Short-TTL Cache (`lib/agent/llm.ts`, `lib/agent/cache.ts`)**: Primary inference via Groq with automatic failover, a live **Simulate Fallback** toggle, and a **Per-Turn Trace Drawer** (tool latency, Zod I/O badges, token usage, cost, and cache hits).
-- **macOS Desktop Workspace (`app/page.tsx`)**: Light/Dark themes, 3 student personas (**Rohan**, **Ananya**, **Kabir**), split **My Plan** queues, **Exam Radar**, and interactive **Practice Quiz** + **Quick Look** modals.
+---
 
-## Quick Start
-```bash
-npm install
-cp .env.example .env.local
-npm run dev
+## System Architecture
+
+```mermaid
+flowchart TD
+    UI["Student Workspace UI (Chat + Snapshot + My Plan)"] -->|POST /api/bhai (NDJSON Stream)| ORCH["Bhai Orchestrator (lib/agent/orchestrator.ts)"]
+    ORCH --> CACHE{"Short-TTL Cache Hit?\n(lib/agent/cache.ts)"}
+    CACHE -->|Yes: cacheHit = true| STREAM["Streamed Answer + Action Cards + Per-Turn Trace"]
+    CACHE -->|No| INTENT["Intent Classification & Subject Detection"]
+    INTENT --> PLAN["Dynamic Tool Execution Plan"]
+    PLAN --> TOOLS["Zod Input/Output Validated Tools (lib/agent/tools.ts)"]
+    TOOLS --> T1["get_student_progress & get_weak_topics"]
+    TOOLS --> T2["get_agent_artifacts (Pluto / Kabir / Lilic)"]
+    TOOLS --> T3["get_study_plan & mutate_study_plan"]
+    TOOLS --> UZI["delegate_to_specialist -> Uzi (MU/GTU ATKT Rules)"]
+    T1 & T2 & T3 --> STORE[("Persisted Student Store (lib/store.ts)")]
+    STORE & UZI --> LLM["LLM Router with Timeout + Auto-Fallback\n(Groq Primary -> Backup / Grounded Synthesizer)"]
+    LLM --> STREAM
+    STREAM --> UI
+    UI -->|Click Action Card / Quiz| STATE["POST /api/state"]
+    STATE --> STORE
