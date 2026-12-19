@@ -1,3 +1,7 @@
+
+
+https://github.com/user-attachments/assets/83656b65-b96d-46a1-a5d5-eb095b9af00a
+
 # Bhai — The Agentic Study Orchestrator (BrainHeaters)
 
 **Bhai** is an agentic academic orchestrator built with **Next.js 15 (App Router)**, **TypeScript (`strict: true`)**, **Tailwind CSS**, and **Zod**. It unifies student syllabus telemetry, weak quiz/lab diagnostics, saved multi-agent artifacts (**Pluto** notes, **Kabir** QBanks/PYQs, **Lilic** doubts), and **Uzi** university ATKT ordinances into an actionable study workspace.
