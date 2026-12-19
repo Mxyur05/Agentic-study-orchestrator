@@ -34,8 +34,8 @@ export type ModuleScore = {
 
 export type AgentArtifact = {
   id: string;
-  agent: "Pluto" | "Kabir" | "Lilic";
-  type: "Pluto Note" | "Kabir QBank" | "Kabir PYQ Pack" | "Kabir VIVA IMP" | "Lilic Doubt";
+  agent: "Notes" | "QBank" | "Tutor";
+  type: "Revision Note" | "QBank Pack" | "PYQ Pack" | "VIVA IMP" | "Concept Doubt";
   subjectCode: string;
   title: string;
   createdAt: string;
@@ -50,7 +50,7 @@ export type StudyTask = {
   scheduledFor: "Overdue" | "Today" | "Tomorrow" | "Day 3" | "This Week";
   durationMinutes: number;
   completed: boolean;
-  source: "Seeded" | "Bhai Plan";
+  source: "Seeded" | "AI Plan";
 };
 
 export type QuizQuestion = {
@@ -83,10 +83,10 @@ export type StudentPersona = {
 
 export type ActionCardType =
   | "SCHEDULE_REVISION"
-  | "OPEN_PLUTO_NOTE"
-  | "OPEN_KABIR_PACK"
+  | "OPEN_STUDY_NOTE"
+  | "OPEN_QBANK_PACK"
   | "START_QUIZ"
-  | "ASK_UZI_RULE";
+  | "ASK_POLICY_RULE";
 
 export type ActionCardPayload = {
   id: string;
@@ -102,7 +102,7 @@ export type ActionCardPayload = {
     scheduledFor: "Today" | "Tomorrow" | "Day 3";
     durationMinutes: number;
   }>;
-  uziTopic?: string;
+  policyTopic?: string;
 };
 
 export type ToolTraceEntry = {

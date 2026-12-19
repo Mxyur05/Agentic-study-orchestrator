@@ -132,12 +132,12 @@ export function executeTool(
       output: result,
       traceEntry: {
         toolName,
-        pillLabel: "Looking up your Pluto notes & Kabir packs...",
+        pillLabel: "Looking up your saved notes & QBank packs...",
         args: input,
         latencyMs,
         validatedInput: true,
         validatedOutput: true,
-        summary: `Found ${result.totalArtifacts} saved Pluto/Kabir/Lilic artifacts`
+        summary: `Found ${result.totalArtifacts} saved Notes/QBank/Tutor artifacts`
       }
     };
   }
@@ -187,9 +187,9 @@ export function executeTool(
     const result = DelegateSpecialistOutputSchema.parse(rawOut);
     const latencyMs = Math.max(5, Math.round(performance.now() - start));
     const pillMap = {
-      Uzi: "Consulting Uzi on university & ATKT passing rules...",
-      Kabir: "Delegating to Kabir for high-yield QBank & PYQ patterns...",
-      Lilic: "Consulting Lilic for deep concept breakdown..."
+      Policy: "Consulting Policy Agent on university & ATKT passing rules...",
+      QBank: "Delegating to QBank Agent for high-yield QBank & PYQ patterns...",
+      Tutor: "Consulting Tutor Agent for deep concept breakdown..."
     };
     return {
       output: result,

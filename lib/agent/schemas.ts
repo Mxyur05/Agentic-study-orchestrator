@@ -68,7 +68,7 @@ export const GetAgentArtifactsOutputSchema = z.object({
   artifacts: z.array(
     z.object({
       id: z.string(),
-      agent: z.enum(["Pluto", "Kabir", "Lilic"]),
+      agent: z.enum(["Notes", "QBank", "Tutor"]),
       type: z.string(),
       subjectCode: z.string(),
       title: z.string(),
@@ -112,10 +112,10 @@ export const MutatePlanOrActionInputSchema = z.object({
   studentId: z.string().min(1),
   actionType: z.enum([
     "SCHEDULE_REVISION",
-    "OPEN_PLUTO_NOTE",
-    "OPEN_KABIR_PACK",
+    "OPEN_STUDY_NOTE",
+    "OPEN_QBANK_PACK",
     "START_QUIZ",
-    "ASK_UZI_RULE"
+    "ASK_POLICY_RULE"
   ]),
   subjectCode: z.string().min(1),
   title: z.string().min(1),
@@ -141,10 +141,10 @@ export const MutatePlanOrActionOutputSchema = z.object({
     id: z.string(),
     type: z.enum([
       "SCHEDULE_REVISION",
-      "OPEN_PLUTO_NOTE",
-      "OPEN_KABIR_PACK",
+      "OPEN_STUDY_NOTE",
+      "OPEN_QBANK_PACK",
       "START_QUIZ",
-      "ASK_UZI_RULE"
+      "ASK_POLICY_RULE"
     ]),
     label: z.string(),
     subtitle: z.string(),
@@ -166,13 +166,13 @@ export const MutatePlanOrActionOutputSchema = z.object({
 
 export const DelegateSpecialistInputSchema = z.object({
   studentId: z.string().min(1),
-  specialist: z.enum(["Uzi", "Kabir", "Lilic"]),
+  specialist: z.enum(["Policy", "QBank", "Tutor"]),
   subjectCode: z.string().optional(),
   query: z.string().min(1)
 });
 
 export const DelegateSpecialistOutputSchema = z.object({
-  specialist: z.enum(["Uzi", "Kabir", "Lilic"]),
+  specialist: z.enum(["Policy", "QBank", "Tutor"]),
   role: z.string(),
   guidance: z.string(),
   ruleHighlights: z.array(z.string())

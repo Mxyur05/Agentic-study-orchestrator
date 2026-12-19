@@ -125,9 +125,9 @@ const INITIAL_STORE: StoreData = {
       ],
       artifacts: [
         {
-          id: "art-rohan-pluto-1",
-          agent: "Pluto",
-          type: "Pluto Note",
+          id: "art-rohan-note-1",
+          agent: "Notes",
+          type: "Revision Note",
           subjectCode: "OS",
           title: "Banker's Algorithm & Deadlock Avoidance",
           createdAt: "2 days ago",
@@ -136,9 +136,9 @@ const INITIAL_STORE: StoreData = {
             "1. Four Necessary Conditions (Coffman): Mutual Exclusion, Hold and Wait, No Preemption, Circular Wait.\n2. Banker's Algorithm Formulas:\n   • Need[i][j] = Max[i][j] - Allocation[i][j]\n   • Safety Check: Find process Pi with Finish[i] == false and Need[i] <= Work; then Work = Work + Allocation[i].\n3. Exam Tip (MU 8 Marks): Always show the Work vector update after every safe sequence step."
         },
         {
-          id: "art-rohan-kabir-1",
-          agent: "Kabir",
-          type: "Kabir QBank",
+          id: "art-rohan-qbank-1",
+          agent: "QBank",
+          type: "QBank Pack",
           subjectCode: "OS",
           title: "Deadlocks High-Yield QBank (18 Repeated Questions)",
           createdAt: "3 days ago",
@@ -147,9 +147,9 @@ const INITIAL_STORE: StoreData = {
             "Q1 [8M - May 2024]: Explain Banker's algorithm with a 5-process, 3-resource safe sequence numerical.\nQ2 [5M - Dec 2023]: Differentiate between Deadlock Prevention, Avoidance, and Detection.\nQ3 [5M - May 2023]: Draw Resource Allocation Graph (RAG) with single vs. multi-instance cycles."
         },
         {
-          id: "art-rohan-lilic-1",
-          agent: "Lilic",
-          type: "Lilic Doubt",
+          id: "art-rohan-tutor-1",
+          agent: "Tutor",
+          type: "Concept Doubt",
           subjectCode: "OS",
           title: "Prevention vs. Avoidance in Banker's Algorithm",
           createdAt: "Yesterday",
@@ -305,9 +305,9 @@ const INITIAL_STORE: StoreData = {
       ],
       artifacts: [
         {
-          id: "art-ananya-pluto-1",
-          agent: "Pluto",
-          type: "Pluto Note",
+          id: "art-ananya-note-1",
+          agent: "Notes",
+          type: "Revision Note",
           subjectCode: "ML",
           title: "SVM Margin Optimization & RBF Kernel Cheat Sheet",
           createdAt: "Yesterday",
@@ -316,9 +316,9 @@ const INITIAL_STORE: StoreData = {
             "• Margin width = 2 / ||w||. Maximizing margin equals minimizing (1/2)||w||^2 subject to yi(w·xi + b) >= 1.\n• Kernel Trick: K(x, z) = exp(-gamma * ||x - z||^2) maps inputs to infinite-dimensional space without explicit coordinates."
         },
         {
-          id: "art-ananya-kabir-1",
-          agent: "Kabir",
-          type: "Kabir PYQ Pack",
+          id: "art-ananya-qbank-1",
+          agent: "QBank",
+          type: "PYQ Pack",
           subjectCode: "ML",
           title: "ML 2023–2025 Solved PYQ & Derivation Pack",
           createdAt: "3 days ago",
@@ -437,9 +437,9 @@ const INITIAL_STORE: StoreData = {
       ],
       artifacts: [
         {
-          id: "art-kabir-pluto-1",
-          agent: "Pluto",
-          type: "Pluto Note",
+          id: "art-kabir-note-1",
+          agent: "Notes",
+          type: "Revision Note",
           subjectCode: "SS",
           title: "Laplace & Z-Transform Region of Convergence (ROC) Rules",
           createdAt: "3 days ago",
@@ -452,7 +452,7 @@ const INITIAL_STORE: StoreData = {
         {
           id: "task-kabir-1",
           subjectCode: "SS",
-          title: "Complete Laplace Transform ROC numericals from Kabir QBank",
+          title: "Complete Laplace Transform ROC numericals from QBank Pack",
           scheduledFor: "Overdue",
           durationMinutes: 60,
           completed: false,
@@ -548,13 +548,13 @@ export function addTasksToPlan(
   const uniqueNew: StudyTask[] = tasks
     .filter((t) => !existingTitles.has(t.title.toLowerCase().trim()))
     .map((t, idx) => ({
-      id: `bhai-plan-${stamp}-${idx}`,
+      id: `ai-plan-${stamp}-${idx}`,
       subjectCode: t.subjectCode,
       title: t.title,
       scheduledFor: t.scheduledFor,
       durationMinutes: t.durationMinutes,
       completed: false,
-      source: "Bhai Plan"
+      source: "AI Plan"
     }));
 
   if (uniqueNew.length > 0) {

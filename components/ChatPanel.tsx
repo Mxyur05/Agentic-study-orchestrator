@@ -14,7 +14,7 @@ import {
   Sparkles
 } from "lucide-react";
 import { ActionCardPayload, AgentTrace, ChatMessage, StudentPersona } from "@/lib/types";
-import { BhaiLogo } from "./BhaiLogo";
+import { OrchestratorLogo } from "./OrchestratorLogo";
 
 function renderInlineBold(text: string): React.ReactNode {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
@@ -106,7 +106,7 @@ export function ChatPanel(props: {
     `How much should I study for ${subjName}?`,
     `How can I clear my ATKT in ${subjName}?`,
     "Where am I weak right now and what should I fix first?",
-    `What notes or Kabir packs have I already made for ${subjName}?`
+    `What notes or QBank packs have I already made for ${subjName}?`
   ];
 
   // Scroll ONLY inside the chat messages container so the outer screen never jumps/slides
@@ -171,15 +171,15 @@ export function ChatPanel(props: {
       >
         {props.messages.length === 0 ? (
           <div className="my-auto text-center max-w-md mx-auto py-8 flex flex-col items-center">
-            <BhaiLogo size={54} />
+            <OrchestratorLogo size={54} />
             <h2 className="text-lg font-bold mt-3.5" style={{ color: "var(--mac-text)" }}>
-              Ask Bhai Anything About Your Prep
+              Ask Anything About Your Prep
             </h2>
             <p className="text-xs mt-1.5 leading-relaxed" style={{ color: "var(--mac-muted)" }}>
-              Bhai inspects your real BH Notes progress, weak quiz/lab modules, saved{" "}
-              <strong style={{ color: "var(--mac-text)" }}>Pluto</strong> notes,{" "}
-              <strong style={{ color: "var(--mac-text)" }}>Kabir</strong> QBanks, and{" "}
-              <strong style={{ color: "var(--mac-text)" }}>Uzi</strong> university ATKT rules via Zod-validated tools.
+              Study Orchestrator inspects your course notes progress, weak quiz/lab modules, saved{" "}
+              <strong style={{ color: "var(--mac-text)" }}>Notes</strong> notes,{" "}
+              <strong style={{ color: "var(--mac-text)" }}>QBank</strong> QBanks, and{" "}
+              <strong style={{ color: "var(--mac-text)" }}>Policy</strong> university ATKT rules via Zod-validated tools.
             </p>
           </div>
         ) : (
@@ -354,7 +354,7 @@ export function ChatPanel(props: {
           value={input}
           disabled={props.sending}
           onChange={(e) => setInput(e.target.value)}
-          placeholder={`Ask Bhai about ${subjName}, ATKT rules, weak modules, or saved Pluto/Kabir work...`}
+          placeholder={`Ask about ${subjName}, ATKT rules, weak modules, or saved notes/QBanks...`}
           className="flex-1 h-10 px-4 rounded-full text-sm focus:outline-none transition-all"
           style={{
             backgroundColor: "var(--mac-card)",
@@ -368,7 +368,7 @@ export function ChatPanel(props: {
           className="h-10 px-5 rounded-full text-white font-semibold text-xs inline-flex items-center gap-1.5 transition-all disabled:opacity-45 shadow-sm"
           style={{ backgroundColor: "var(--mac-accent)" }}
         >
-          <span>{props.sending ? "Thinking..." : "Ask Bhai"}</span>
+          <span>{props.sending ? "Thinking..." : "Ask"}</span>
           <Send className="w-3.5 h-3.5" />
         </button>
       </form>

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { streamBhaiOrchestrator } from "../lib/agent/orchestrator";
+import { streamStudyOrchestrator } from "../lib/agent/orchestrator";
 import { resetStore } from "../lib/store";
 
 type EvalCase = {
@@ -24,7 +24,7 @@ const EVAL_CASES: EvalCase[] = [
   },
   {
     studentId: "rohan",
-    prompt: "What notes or Kabir packs have I already made for Operating Systems?",
+    prompt: "What notes or QBank packs have I already made for Operating Systems?",
     expectedTools: ["get_agent_artifacts"],
     mustContain: ["Banker"]
   },
@@ -62,7 +62,7 @@ const EVAL_CASES: EvalCase[] = [
 
 async function runEval() {
   resetStore();
-  console.log("Running 8-Prompt Bhai Agentic Eval Suite...\n");
+  console.log("Running 8-Prompt Agentic Study Orchestrator Eval Suite...\n");
   let passed = 0;
 
   for (let i = 0; i < EVAL_CASES.length; i++) {
@@ -70,7 +70,7 @@ async function runEval() {
     let text = "";
     let called: string[] = [];
 
-    for await (const evt of streamBhaiOrchestrator({
+    for await (const evt of streamStudyOrchestrator({
       studentId: tc.studentId,
       message: tc.prompt
     })) {

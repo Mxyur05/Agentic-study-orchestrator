@@ -46,12 +46,12 @@ function TaskItemRow({
           <span className="text-[10px]" style={{ color: "var(--mac-muted)" }}>
             {task.subjectCode} • {task.durationMinutes}m
           </span>
-          {task.source === "Bhai Plan" ? (
+          {task.source === "AI Plan" ? (
             <span
               className="px-2 py-0.5 rounded-full text-[10px] font-bold"
               style={{ backgroundColor: "var(--mac-green-soft)", color: "var(--mac-green)" }}
             >
-              + Bhai
+              + AI Plan
             </span>
           ) : null}
         </div>
@@ -72,10 +72,10 @@ export function MyPlanCard(props: {
   );
 
   const agents = [
-    { name: "Pluto", role: "Notes & Summaries", color: "#AF52DE" },
-    { name: "Kabir", role: "PYQs & High-Yield QBanks", color: "var(--mac-orange)" },
-    { name: "Lilic", role: "Concept & Doubt Solver", color: "var(--mac-accent)" },
-    { name: "Uzi", role: "MU / GTU ATKT Ordinances", color: "var(--mac-green)" }
+    { name: "Notes", role: "Notes & Summaries", color: "#AF52DE" },
+    { name: "QBank", role: "PYQs & High-Yield QBanks", color: "var(--mac-orange)" },
+    { name: "Tutor", role: "Concept & Doubt Solver", color: "var(--mac-accent)" },
+    { name: "Policy", role: "MU / GTU ATKT Ordinances", color: "var(--mac-green)" }
   ];
 
   return (
@@ -134,7 +134,7 @@ export function MyPlanCard(props: {
         </div>
       </section>
 
-      {/* Section 3: Connected BrainHeaters Agent Mesh */}
+      {/* Section 3: Connected Specialist Agent Mesh */}
       <section className="mac-window animate-mac-fade-up rounded-[22px] p-3.5 flex flex-col gap-2">
         <h3
           className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5"

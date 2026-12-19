@@ -46,10 +46,10 @@ function classifyIntent(persona: StudentPersona, prompt: string): QueryIntent {
   }
   if (
     lower.includes("what notes") ||
-    lower.includes("kabir pack") ||
-    lower.includes("pluto") ||
+    lower.includes("qbank") ||
+    lower.includes("revision note") ||
     lower.includes("already made") ||
-    lower.includes("lilic")
+    lower.includes("tutor")
   ) {
     return "EXISTING_ARTIFACTS";
   }
@@ -108,11 +108,11 @@ function buildActionCards(
       .sort((a, b) => a.combinedScorePercent - b.combinedScorePercent)[0] ??
     persona.moduleScores[0];
 
-  const plutoArt = persona.artifacts.find(
-    (a) => a.agent === "Pluto" && (a.subjectCode === targetCode || !subjectCode)
+  const noteArt = persona.artifacts.find(
+    (a) => a.agent === "Notes" && (a.subjectCode === targetCode || !subjectCode)
   );
-  const kabirArt = persona.artifacts.find(
-    (a) => a.agent === "Kabir" && (a.subjectCode === targetCode || !subjectCode)
+  const qbankArt = persona.artifacts.find(
+    (a) => a.agent === "QBank" && (a.subjectCode === targetCode || !subjectCode)
   );
 
   const cards: ActionCardPayload[] = [];
@@ -133,7 +133,7 @@ function buildActionCards(
         },
         {
           subjectCode: subj.subjectCode,
-          title: `Day 2: Remaining ${Math.floor(subj.pagesRemaining / 2)} pages + Kabir High-Yield QBank`,
+          title: `Day 2: Remaining ${Math.floor(subj.pagesRemaining / 2)} pages + High-Yield QBank`,
           scheduledFor: "Tomorrow",
           durationMinutes: 90
         },
@@ -147,23 +147,23 @@ function buildActionCards(
     });
   }
 
-  if (plutoArt && intent !== "WEAKEST_RANKING") {
+  if (noteArt && intent !== "WEAKEST_RANKING") {
     cards.push({
-      id: `pluto-${plutoArt.id}`,
-      type: "OPEN_PLUTO_NOTE",
-      label: `Open Saved Pluto Note: ${plutoArt.title}`,
-      subtitle: `${plutoArt.subjectCode} • Created ${plutoArt.createdAt}`,
-      subjectCode: plutoArt.subjectCode,
-      artifactId: plutoArt.id
+      id: `note-${noteArt.id}`,
+      type: "OPEN_STUDY_NOTE",
+      label: `Open Saved Note: ${noteArt.title}`,
+      subtitle: `${noteArt.subjectCode} • Created ${noteArt.createdAt}`,
+      subjectCode: noteArt.subjectCode,
+      artifactId: noteArt.id
     });
-  } else if (kabirArt) {
+  } else if (qbankArt) {
     cards.push({
-      id: `kabir-${kabirArt.id}`,
-      type: "OPEN_KABIR_PACK",
-      label: `Open Kabir Pack: ${kabirArt.title}`,
-      subtitle: `${kabirArt.subjectCode} • Created ${kabirArt.createdAt}`,
-      subjectCode: kabirArt.subjectCode,
-      artifactId: kabirArt.id
+      id: `qbank-${qbankArt.id}`,
+      type: "OPEN_QBANK_PACK",
+      label: `Open QBank Pack: ${qbankArt.title}`,
+      subtitle: `${qbankArt.subjectCode} • Created ${qbankArt.createdAt}`,
+      subjectCode: qbankArt.subjectCode,
+      artifactId: qbankArt.id
     });
   }
 
@@ -209,7 +209,7 @@ function buildTailoredFallbackAnswer(
 
     return [
       `### Let's Stay Focused on Your Exam Prep, ${persona.name.split(" ")[0]}!`,
-      `I am **Bhai**, your BrainHeaters Academic Orchestrator—built specifically to help you clear your subjects, weak modules, and university exams rather than general chit-chat.`,
+      `I am the **Agentic Study Orchestrator**—built specifically to help you clear your subjects, weak modules, and university exams rather than general chit-chat.`,
       `• **Nearest Exam Alert:** **${subj.subjectName} (${subj.subjectCode})** is in **${subj.examInDays} days** (${subj.examDate}) with **${subj.pagesRemaining} pages remaining** (${subj.overallPercent}% read).`,
       `• **Your Recent & Pending Study Plan:**\n${taskLines}`,
       `\nPick one of the study actions below or click any of the **6 Test Queries** above so we can knock out your pending tasks today.`
@@ -219,7 +219,7 @@ function buildTailoredFallbackAnswer(
   if (intent === "UNIVERSITY_RULES") {
     const isGTU = persona.university.includes("GTU");
     return [
-      `### Uzi Specialist Rule Check — ${persona.university}`,
+      `### Ordinance Specialist Rule Check — ${persona.university}`,
       isGTU
         ? `1. **GTU Backlog Limit:** You remain eligible to progress as long as your live backlogs from two semesters prior do not exceed **4 subjects**.`
         : `1. **MU Sem 5 ATKT Eligibility:** Under Mumbai University ordinances, you are **eligible** for Sem 5 with up to **2 live ATKTs** in Sem 3/4, provided Sem 1 & Sem 2 are cleared.`,
@@ -234,8 +234,8 @@ function buildTailoredFallbackAnswer(
     return [
       `### 3-Day Actionable Sprint for ${subj.subjectName} (${subj.subjectCode})`,
       `With **${subj.overallPercent}%** completed (**${subj.pagesRemaining} pages left**) and **${subj.examInDays} days** until your exam on **${subj.examDate}**, here is your optimal 3-day split:`,
-      `1. **Day 1 (Today — 75 mins):** Clear overdue tasks first, then read **${p1} pages** of **${topWeak?.moduleName ?? "core modules"}** (currently your weakest module at **${topWeak?.combinedScorePercent ?? 30}%**) and review your saved **Pluto Note** (*"${subjArtifacts.find((a) => a.agent === "Pluto")?.title ?? "Revision Notes"}"*).`,
-      `2. **Day 2 (Tomorrow — 90 mins):** Finish the remaining **${p2} pages** (${secondWeak ? `focusing on **${secondWeak.moduleName}** at **${secondWeak.combinedScorePercent}%**` : "remaining syllabus"}) + solve **Kabir's High-Yield QBank**.`,
+      `1. **Day 1 (Today — 75 mins):** Clear overdue tasks first, then read **${p1} pages** of **${topWeak?.moduleName ?? "core modules"}** (currently your weakest module at **${topWeak?.combinedScorePercent ?? 30}%**) and review your saved **Revision Note** (*"${subjArtifacts.find((a) => a.agent === "Notes")?.title ?? "Revision Notes"}"*).`,
+      `2. **Day 2 (Tomorrow — 90 mins):** Finish the remaining **${p2} pages** (${secondWeak ? `focusing on **${secondWeak.moduleName}** at **${secondWeak.combinedScorePercent}%**` : "remaining syllabus"}) + solve **High-Yield QBank**.`,
       `3. **Day 3 (Exam Eve — 90 mins):** Attempt **2 full past PYQ papers** (${subj.materials.pyqsCompleted}/${subj.materials.pyqsTotal} done so far) under timed conditions.`,
       `\nClick **"+ Add 3-Day ${subj.subjectCode} Recovery Plan"** below to push these 3 blocks straight into **My Plan**.`
     ].join("\n");
@@ -282,10 +282,10 @@ function buildTailoredFallbackAnswer(
         : `• No saved artifacts found yet for ${subj.subjectCode}.`;
 
     return [
-      `### Your Saved Pluto, Kabir & Lilic Work for ${subj.subjectName} (${subj.subjectCode})`,
+      `### Your Saved Notes, QBank & Tutor Work for ${subj.subjectName} (${subj.subjectCode})`,
       `You already have **${subjArtifacts.length} saved study asset(s)** ready to reuse:`,
       list,
-      `\nClick the cards below to open your saved **Pluto Note** or drill questions directly without regenerating anything.`
+      `\nClick the cards below to open your saved **Revision Note** or drill questions directly without regenerating anything.`
     ].join("\n");
   }
 
@@ -296,7 +296,7 @@ function buildTailoredFallbackAnswer(
       `• **Top Priority Module:** Focus first on **${topWeak?.moduleName ?? "Core Modules"}** where your combined score is **${topWeak?.combinedScorePercent ?? 40}%**${
         secondWeak ? `, then revise **${secondWeak.moduleName}** (**${secondWeak.combinedScorePercent}%**)` : ""
       }.`,
-      `• **Reuse Existing Work:** Review your saved **${subjArtifacts[0]?.type ?? "Pluto Note"}** (*"${subjArtifacts[0]?.title ?? "Key Concepts"}"*) and complete **${subj.materials.pyqsTotal - subj.materials.pyqsCompleted} pending PYQ paper(s)**.`
+      `• **Reuse Existing Work:** Review your saved **${subjArtifacts[0]?.type ?? "Revision Note"}** (*"${subjArtifacts[0]?.title ?? "Key Concepts"}"*) and complete **${subj.materials.pyqsTotal - subj.materials.pyqsCompleted} pending PYQ paper(s)**.`
     ].join("\n");
   }
 
@@ -313,13 +313,13 @@ function buildTailoredFallbackAnswer(
           .map((a) => `**${a.type}** (*"${a.title}"*, ${a.createdAt})`)
           .join(" and ")}.`
       : "",
-    `• **Uzi ATKT Passing Target:** You need **40% minimum** (32/80 Theory + 8/20 Internal in MU). Mastering **${topWeak?.moduleName ?? "weak modules"}** + solving **2 past PYQs** covers ~65% of passing marks.`
+    `• **ATKT Passing Target:** You need **40% minimum** (32/80 Theory + 8/20 Internal in MU). Mastering **${topWeak?.moduleName ?? "weak modules"}** + solving **2 past PYQs** covers ~65% of passing marks.`
   ]
     .filter(Boolean)
     .join("\n");
 }
 
-export async function* streamBhaiOrchestrator(params: {
+export async function* streamStudyOrchestrator(params: {
   studentId: string;
   message: string;
   simulateFallback?: boolean;
@@ -387,7 +387,7 @@ export async function* streamBhaiOrchestrator(params: {
       name: "delegate_to_specialist",
       args: {
         studentId: persona.id,
-        specialist: "Uzi",
+        specialist: "Policy",
         ...(targetSubject ? { subjectCode: targetSubject } : {}),
         query: params.message
       }
@@ -423,7 +423,7 @@ export async function* streamBhaiOrchestrator(params: {
       name: "delegate_to_specialist",
       args: {
         studentId: persona.id,
-        specialist: "Uzi",
+        specialist: "Policy",
         ...(targetSubject ? { subjectCode: targetSubject } : {}),
         query: params.message
       }
@@ -439,10 +439,10 @@ export async function* streamBhaiOrchestrator(params: {
         : call.name === "get_weak_topics"
         ? `Checking ${targetSubject ?? "cross-subject"} quiz & lab scores...`
         : call.name === "get_agent_artifacts"
-        ? "Looking up your Pluto notes & Kabir packs..."
+        ? "Looking up your saved notes & QBank packs..."
         : call.name === "get_study_plan"
         ? "Inspecting your pending & overdue study plan..."
-        : "Consulting Uzi on university & ATKT passing rules...";
+        : "Consulting Policy Agent on university & ATKT passing rules...";
 
     yield { type: "pill", id: pillId, label: previewLabel, done: false };
     await new Promise((r) => setTimeout(r, 95));
@@ -455,11 +455,11 @@ export async function* streamBhaiOrchestrator(params: {
   }
 
   const systemPrompt = [
-    "You are Bhai, BrainHeaters' Agentic Study Orchestrator.",
+    "You are the Agentic Study Orchestrator.",
     `Detected User Intent: ${intent}.`,
     intent === "OFF_TOPIC"
       ? "The student sent an off-topic or non-study message. Politely acknowledge it in 1 short sentence, remind them 'Let's stay focused on your upcoming exams!', and list their exact pending/overdue tasks and nearest exam from the verified tool data below."
-      : "Answer the student's specific question directly using ONLY the verified numbers, exact completion percentages, exact module percentages (e.g., 30%), remaining page counts, Pluto/Kabir/Lilic artifacts, and Uzi rules from the tool outputs below. Start with a '### ' heading and use concise bullet points with **bold** numbers.",
+      : "Answer the student's specific question directly using ONLY the verified numbers, exact completion percentages, exact module percentages (e.g., 30%), remaining page counts, Notes/QBank/Tutor artifacts, and Ordinance Policy rules from the tool outputs below. Start with a '### ' heading and use concise bullet points with **bold** numbers.",
     "\nVERIFIED ZOD TOOL OUTPUTS:\n" + toolContextSummaries.join("\n")
   ].join("\n");
 

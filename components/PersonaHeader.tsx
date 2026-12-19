@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { AlertTriangle, Moon, RotateCcw, Sparkles, Sun, UserCheck } from "lucide-react";
-import { BhaiLogo } from "./BhaiLogo";
+import { OrchestratorLogo } from "./OrchestratorLogo";
 
 type PersonaSummary = {
   id: string;
@@ -23,7 +23,7 @@ export function PersonaHeader(props: {
   const [theme, setTheme] = useState<"light" | "dark">("light");
 
   useEffect(() => {
-    const saved = window.localStorage.getItem("bhai-mac-theme");
+    const saved = window.localStorage.getItem("orchestrator-mac-theme");
     const initial = saved === "dark" ? "dark" : "light";
     setTheme(initial);
     document.documentElement.classList.toggle("dark", initial === "dark");
@@ -31,14 +31,14 @@ export function PersonaHeader(props: {
 
   const applyTheme = (next: "light" | "dark") => {
     setTheme(next);
-    window.localStorage.setItem("bhai-mac-theme", next);
+    window.localStorage.setItem("orchestrator-mac-theme", next);
     document.documentElement.classList.toggle("dark", next === "dark");
   };
 
   return (
     <header className="mac-toolbar sticky top-0 z-30 px-4 py-2.5">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
-        {/* Left: macOS Traffic Lights + Bhai App Identity */}
+        {/* Left: macOS Traffic Lights + App Identity */}
         <div className="flex items-center gap-3.5">
           <div className="hidden sm:flex items-center gap-1.5 pr-1" aria-hidden="true">
             <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-black/10" />
@@ -46,11 +46,11 @@ export function PersonaHeader(props: {
             <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-black/10" />
           </div>
 
-          <BhaiLogo size={38} />
+          <OrchestratorLogo size={38} />
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-base sm:text-lg font-bold tracking-tight" style={{ color: "var(--mac-text)" }}>
-                Bhai <span style={{ color: "var(--mac-accent)" }}>• Study Orchestrator</span>
+                Agentic <span style={{ color: "var(--mac-accent)" }}>• Study Orchestrator</span>
               </h1>
               <span
                 className="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider"
@@ -60,11 +60,11 @@ export function PersonaHeader(props: {
                   border: "1px solid var(--mac-border)"
                 }}
               >
-                <Sparkles className="w-3 h-3" /> Pluto • Kabir • Lilic • Uzi
+                <Sparkles className="w-3 h-3" /> Notes • QBank • Tutor • Policy
               </span>
             </div>
             <p className="text-xs" style={{ color: "var(--mac-muted)" }}>
-              BrainHeaters Master Super-Agent • Zod-Validated Telemetry &amp; Action Cards
+              Agentic Academic Workspace • Zod-Validated Telemetry &amp; Action Cards
             </p>
           </div>
         </div>

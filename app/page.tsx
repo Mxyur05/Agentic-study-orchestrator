@@ -23,7 +23,7 @@ type PersonaSummary = {
   university: string;
 };
 
-export default function BhaiWorkspacePage() {
+export default function OrchestratorWorkspacePage() {
   const [activeStudentId, setActiveStudentId] = useState("rohan");
   const [personas, setPersonas] = useState<PersonaSummary[]>([]);
   const [persona, setPersona] = useState<StudentPersona | null>(null);
@@ -82,7 +82,7 @@ export default function BhaiWorkspacePage() {
     setMessages((prev) => [...prev, userMsg, assistantMsg]);
 
     try {
-      const res = await fetch("/api/bhai", {
+      const res = await fetch("/api/orchestrator", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -143,7 +143,7 @@ export default function BhaiWorkspacePage() {
         }
       }
     } catch (err) {
-      const msg = err instanceof Error ? err.message : "Failed to reach Bhai";
+      const msg = err instanceof Error ? err.message : "Failed to reach Study Orchestrator";
       setMessages((prev) =>
         prev.map((m) => (m.id === assistantId ? { ...m, content: `Error: ${msg}` } : m))
       );
@@ -171,7 +171,7 @@ export default function BhaiWorkspacePage() {
       return;
     }
 
-    if (card.type === "OPEN_PLUTO_NOTE" || card.type === "OPEN_KABIR_PACK") {
+    if (card.type === "OPEN_STUDY_NOTE" || card.type === "OPEN_QBANK_PACK") {
       const found =
         persona.artifacts.find((a) => a.id === card.artifactId) ??
         persona.artifacts.find((a) => a.subjectCode === card.subjectCode);
@@ -239,7 +239,7 @@ export default function BhaiWorkspacePage() {
           ) : null}
         </div>
 
-        {/* Center Column: Chat with Bhai + Exam Radar directly below */}
+        {/* Center Column: Chat with Study Orchestrator + Exam Radar directly below */}
         <div className="xl:col-span-5 order-1 xl:order-2 flex flex-col gap-3.5">
           {persona ? (
             <>
