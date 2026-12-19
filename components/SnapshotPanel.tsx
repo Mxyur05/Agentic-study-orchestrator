@@ -99,7 +99,7 @@ export function SnapshotPanel(props: {
 
                 <div className="grid grid-cols-2 gap-1.5 text-[11px]" style={{ color: "var(--mac-muted)" }}>
                   <span>
-                    BH Notes: <strong style={{ color: "var(--mac-text)" }}>{sub.overallPercent}%</strong> ({sub.pagesRemaining}p left)
+                    Course Notes: <strong style={{ color: "var(--mac-text)" }}>{sub.overallPercent}%</strong> ({sub.pagesRemaining}p left)
                   </span>
                   <span>
                     PYQs: <strong style={{ color: "var(--mac-text)" }}>{sub.materials.pyqsCompleted}/{sub.materials.pyqsTotal}</strong> • VIVA:{" "}

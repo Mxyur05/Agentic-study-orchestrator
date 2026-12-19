@@ -127,7 +127,7 @@ function buildActionCards(
       tasksToInsert: [
         {
           subjectCode: subj.subjectCode,
-          title: `Day 1: Finish ${weakMod ? weakMod.moduleName : subj.subjectCode} BH Notes (${Math.ceil(subj.pagesRemaining / 2)} pages)`,
+          title: `Day 1: Finish ${weakMod ? weakMod.moduleName : subj.subjectCode} Course Notes (${Math.ceil(subj.pagesRemaining / 2)} pages)`,
           scheduledFor: "Today",
           durationMinutes: 75
         },
@@ -247,7 +247,7 @@ function buildTailoredFallbackAnswer(
     return [
       `### Study Time & Workload Breakdown — ${subj.subjectName} (${subj.subjectCode})`,
       `• **Weekly Hours Logged:** You have completed **${persona.readingHoursThisWeek} hrs** out of your **${persona.targetReadingHours} hr** weekly target (**${gapHours} hrs remaining**).`,
-      `• **Remaining ${subj.subjectCode} Material:** **${subj.pagesRemaining} BH Notes pages** (${100 - subj.overallPercent}% unread, **${subj.overallPercent}%** read), **${subj.materials.pyqsTotal - subj.materials.pyqsCompleted} PYQ papers**, and **${subj.materials.vivaImpsTotal - subj.materials.vivaImpsCompleted} VIVA IMP packs**.`,
+      `• **Remaining ${subj.subjectCode} Material:** **${subj.pagesRemaining} Course Notes pages** (${100 - subj.overallPercent}% unread, **${subj.overallPercent}%** read), **${subj.materials.pyqsTotal - subj.materials.pyqsCompleted} PYQ papers**, and **${subj.materials.vivaImpsTotal - subj.materials.vivaImpsCompleted} VIVA IMP packs**.`,
       `• **Recommended Daily Pace:** Commit **${dailyTarget} hours/day** over the next **${Math.min(3, subj.examInDays)} days** (~45 mins reading + 45 mins PYQ/QBank solving per session) to hit 100% syllabus coverage before **${subj.examDate}**.`
     ].join("\n");
   }
@@ -302,7 +302,7 @@ function buildTailoredFallbackAnswer(
 
   return [
     `### Grounded ATKT Recovery Strategy — ${subj.subjectName} (${subj.subjectCode})`,
-    `• **Material Progress:** **${subj.overallPercent}%** of ${subj.subjectCode} BH Notes completed (**${subj.pagesRemaining} pages remaining** out of ${subj.materials.bhNotesTotalPages}) and **${subj.materials.pyqsCompleted}/${subj.materials.pyqsTotal} PYQs** solved (exam in **${subj.examInDays} days** on ${subj.examDate}).`,
+    `• **Material Progress:** **${subj.overallPercent}%** of ${subj.subjectCode} Course Notes completed (**${subj.pagesRemaining} pages remaining** out of ${subj.materials.bhNotesTotalPages}) and **${subj.materials.pyqsCompleted}/${subj.materials.pyqsTotal} PYQs** solved (exam in **${subj.examInDays} days** on ${subj.examDate}).`,
     topWeak
       ? `• **Weakest Modules:** **${topWeak.moduleName}** is at **${topWeak.combinedScorePercent}%** (Quiz: ${topWeak.quizScorePercent}%, Lab: ${topWeak.labScorePercent}%)${
           secondWeak ? `, followed by **${secondWeak.moduleName}** at **${secondWeak.combinedScorePercent}%**` : ""

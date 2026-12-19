@@ -331,7 +331,7 @@ const INITIAL_STORE: StoreData = {
         {
           id: "task-ananya-1",
           subjectCode: "ML",
-          title: "Finish 12 remaining pages of SVM & Ensemble BH Notes",
+          title: "Finish 12 remaining pages of SVM & Ensemble Course Notes",
           scheduledFor: "Today",
           durationMinutes: 60,
           completed: false,
@@ -461,7 +461,7 @@ const INITIAL_STORE: StoreData = {
         {
           id: "task-kabir-2",
           subjectCode: "SS",
-          title: "Read 11 pages of Fourier Series & Transform BH Notes",
+          title: "Read 11 pages of Fourier Series & Transform Course Notes",
           scheduledFor: "Today",
           durationMinutes: 50,
           completed: false,
