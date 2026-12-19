@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { z } from "zod";
-import { streamBhaiOrchestrator } from "@/lib/agent/orchestrator";
+import { streamStudyOrchestrator } from "@/lib/agent/orchestrator";
 
 const RequestSchema = z.object({
   studentId: z.string().min(1),
@@ -17,7 +17,7 @@ export async function POST(req: NextRequest) {
     const stream = new ReadableStream({
       async start(controller) {
         try {
-          for await (const event of streamBhaiOrchestrator({
+          for await (const event of streamStudyOrchestrator({
             studentId: parsed.studentId,
             message: parsed.message,
             simulateFallback: parsed.simulateFallback

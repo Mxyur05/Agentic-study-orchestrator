@@ -261,7 +261,7 @@ export function PracticeQuizModal(props: {
           className="mac-toolbar px-4 py-2.5 flex items-center justify-between"
           style={{ borderBottom: "1px solid var(--mac-border)" }}
         >
-          <MacWindowTrafficLights onClose={props.onClose} title={`Kabir Drill • ${props.subjectCode}`} />
+          <MacWindowTrafficLights onClose={props.onClose} title={`QBank Drill • ${props.subjectCode}`} />
           <span className="text-xs font-bold" style={{ color: "var(--mac-text)" }}>
             {props.moduleName}
           </span>

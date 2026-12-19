@@ -12,7 +12,7 @@ https://github.com/user-attachments/assets/83656b65-b96d-46a1-a5d5-eb095b9af00a
 
 ```mermaid
 flowchart TD
-    UI[Student Workspace UI] -->|POST /api/bhai| ORCH[Study Orchestrator]
+    UI[Student Workspace UI] -->|POST /api/orchestrator| ORCH[Study Orchestrator]
     ORCH --> CACHE{Short-TTL Cache Hit?}
     CACHE -->|Yes| STREAM[Streamed Answer + Trace]
     CACHE -->|No| INTENT[Intent & Subject Detection]

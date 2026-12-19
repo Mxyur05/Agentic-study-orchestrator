@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="bhaiPrismBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+    <linearGradient id="prismBg" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#0F172A" />
       <stop offset="55%" stop-color="#1E293B" />
       <stop offset="100%" stop-color="#0B132B" />
     </linearGradient>
-    <linearGradient id="bhaiPrismStroke" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+    <linearGradient id="prismStroke" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#38BDF8" />
       <stop offset="50%" stop-color="#0A84FF" />
       <stop offset="100%" stop-color="#34D399" />
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#bhaiPrismBg)" />
-  <rect x="5" y="5" width="54" height="54" rx="14" stroke="url(#bhaiPrismStroke)" stroke-width="2" />
+  <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#prismBg)" />
+  <rect x="5" y="5" width="54" height="54" rx="14" stroke="url(#prismStroke)" stroke-width="2" />
   <!-- Outer Hexagonal Orbit Ring -->
-  <polygon points="32,11 49,21 49,43 32,53 15,43 15,21" stroke="url(#bhaiPrismStroke)" stroke-opacity="0.35" stroke-width="1.5" fill="none" />
+  <polygon points="32,11 49,21 49,43 32,53 15,43 15,21" stroke="url(#prismStroke)" stroke-opacity="0.35" stroke-width="1.5" fill="none" />
   <!-- Interlocking Geometric B Ribbon -->
   <path d="M23 19H34.5C38.4 19 41 21.1 41 24.4C41 26.8 39.5 28.6 37.2 29.4C40.1 30.2 42 32.3 42 35.3C42 39.1 38.9 41.5 34.2 41.5H23V19Z" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" />
   <path d="M23 29.8H35.5" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round" />

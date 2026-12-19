@@ -10,12 +10,12 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Bhai — BrainHeaters Agentic Study Orchestrator",
+  title: "Agentic Study Orchestrator",
   description:
-    "macOS-inspired Agentic Super-Agent unifying Pluto, Kabir, Lilic, and Uzi with Zod-validated tool calling, fallback reliability, and live Action Cards.",
+    "Agentic study workspace unifying Notes, QBanks, Tutor Q&A, and Ordinance Policy with Zod-validated tool calling, fallback reliability, and live Action Cards.",
   icons: {
-    icon: [{ url: "/bhai-emblem.svg?v=4", type: "image/svg+xml" }],
-    shortcut: "/bhai-emblem.svg?v=4"
+    icon: [{ url: "/orchestrator-emblem.svg?v=5", type: "image/svg+xml" }],
+    shortcut: "/orchestrator-emblem.svg?v=5"
   }
 };
 

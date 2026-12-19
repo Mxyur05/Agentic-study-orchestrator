@@ -2,7 +2,7 @@
 
 import React from "react";
 
-export function BhaiLogo({ size = 38 }: { size?: number }) {
+export function OrchestratorLogo({ size = 38 }: { size?: number }) {
   return (
     <svg
       width={size}
@@ -14,22 +14,22 @@ export function BhaiLogo({ size = 38 }: { size?: number }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient id="bhaiPrismBgLogo" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+        <linearGradient id="prismBgLogo" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#0F172A" />
           <stop offset="55%" stopColor="#1E293B" />
           <stop offset="100%" stopColor="#0B132B" />
         </linearGradient>
-        <linearGradient id="bhaiPrismStrokeLogo" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+        <linearGradient id="prismStrokeLogo" x1="12" y1="10" x2="52" y2="54" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#38BDF8" />
           <stop offset="50%" stopColor="#0A84FF" />
           <stop offset="100%" stopColor="#34D399" />
         </linearGradient>
       </defs>
-      <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#bhaiPrismBgLogo)" />
-      <rect x="5" y="5" width="54" height="54" rx="14" stroke="url(#bhaiPrismStrokeLogo)" strokeWidth="2" />
+      <rect x="4" y="4" width="56" height="56" rx="15" fill="url(#prismBgLogo)" />
+      <rect x="5" y="5" width="54" height="54" rx="14" stroke="url(#prismStrokeLogo)" strokeWidth="2" />
       <polygon
         points="32,11 49,21 49,43 32,53 15,43 15,21"
-        stroke="url(#bhaiPrismStrokeLogo)"
+        stroke="url(#prismStrokeLogo)"
         strokeOpacity="0.35"
         strokeWidth="1.5"
         fill="none"
