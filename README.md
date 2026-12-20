@@ -1,6 +1,6 @@
 
 
-https://github.com/user-attachments/assets/83656b65-b96d-46a1-a5d5-eb095b9af00a
+https://github.com/user-attachments/assets/65b8648a-afc9-4564-9ab3-23271f6c42be
 
 # Agentic Study Orchestrator
 
